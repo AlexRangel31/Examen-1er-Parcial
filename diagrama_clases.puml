@@ -1,0 +1,40 @@
+@startuml
+
+title Diagrama de Clases - Examen 1er Parcial
+
+' Clase abstracta
+abstract class Empleado_a15 {
+    - _rfc: String
+    - _apellidos: String
+    - _nombres: String
+    + Empleado_a15(rfc, apellidos, nombres)
+    + get_info(): String
+    + calcular_sueldo_neto(): float
+}
+
+' Clase EmpleadoVendedor_a15
+class EmpleadoVendedor_a15 {
+    - _monto_vendido: float
+    - _tasa_comision: float
+    + EmpleadoVendedor_a15(...)
+    + calcular_ingresos(): float
+    + calcular_bonificacion(): float
+    + calcular_descuento(): float
+    + calcular_sueldo_neto(): float
+}
+
+' Clase EmpleadoPermanente_a15
+class EmpleadoPermanente_a15 {
+    - _sueldo_base: float
+    - _num_seguro_social: String
+    + EmpleadoPermanente_a15(...)
+    + calcular_ingresos(): float
+    + calcular_descuento(): float
+    + calcular_sueldo_neto(): float
+}
+
+' Relaciones de herencia
+EmpleadoVendedor_a15 --|> Empleado_a15
+EmpleadoPermanente_a15 --|> Empleado_a15
+
+@enduml
